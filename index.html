@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Skills That Need to Be Shown</title>
+  <style>
+    body {
+      background-color: lightgray;
+      color: black;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+    }
+
+    /* Top Navigation Bar */
+    .navbar {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .nav-btn {
+      display: inline-block;
+      background-color: whitesmoke;
+      color: black;
+      text-decoration: none;
+      padding: 10px 25px;
+      margin: 5px;
+      border-radius: 25px;
+      border: 1px solid gray;
+      font-weight: bold;
+    }
+
+    .nav-btn:hover {
+      background-color: black;
+      color: white;
+    }
+
+    /* Main Home Box */
+    .home-box {
+      background-color: whitesmoke;
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 30px 25px;
+      border-radius: 20px;
+      border: 1px solid gray;
+      text-align: center;
+    }
+
+    .home-title {
+      font-family: Georgia, serif;
+      font-size: 46px;
+      font-weight: normal;
+      line-height: 1.2;
+      margin: 10px 0 25px 0;
+    }
+
+    /* Clickable Skill Video Cards on Home Page */
+    .skill-card {
+      display: inline-block;
+      background-color: white;
+      color: black;
+      text-decoration: none;
+      width: 240px;
+      margin: 10px;
+      padding: 15px;
+      border-radius: 20px;
+      border: 1px solid gray;
+      vertical-align: top;
+      text-align: center;
+    }
+
+    .skill-card:hover {
+      background-color: black;
+      color: white;
+    }
+
+    .skill-card video {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 15px;
+      background-color: black;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .skill-card span {
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    /* PURE CSS POP-UP OVERLAY */
+    .popup-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.65);
+      overflow: auto;
+      padding: 20px 0;
+    }
+
+    /* Shows whichever pop-up ID is clicked */
+    .popup-overlay:target {
+      display: block;
+    }
+
+    /* Pop-Up Box for Each Skill */
+    .skill-popup-box {
+      max-width: 720px;
+      width: 88%;
+      margin: 30px auto;
+      background-color: whitesmoke;
+      padding: 25px;
+      border-radius: 20px;
+      border: 1px solid gray;
+      text-align: center;
+    }
+
+    .skill-header {
+      margin-bottom: 20px;
+    }
+
+    .skill-badge {
+      display: inline-block;
+      background-color: white;
+      padding: 10px 25px;
+      border-radius: 25px;
+      font-size: 24px;
+      font-weight: bold;
+      border: 1px solid gray;
+    }
+
+    .join-btn {
+      display: inline-block;
+      background-color: white;
+      color: black;
+      text-decoration: none;
+      padding: 10px 22px;
+      border-radius: 25px;
+      font-size: 18px;
+      font-weight: bold;
+      border: 1px solid gray;
+      margin-left: 10px;
+    }
+
+    .join-btn:hover {
+      background-color: black;
+      color: white;
+    }
+
+    /* Video Inside Pop-Up */
+    .big-video video {
+      width: 100%;
+      max-width: 650px;
+      height: 380px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 3px solid white;
+      background-color: black;
+    }
+
+    /* Pop-Up Box for About Us & Contact Us */
+    .info-popup-box {
+      max-width: 480px;
+      width: 85%;
+      margin: 30px auto;
+      background-color: white;
+      padding: 25px;
+      border-radius: 18px;
+      border: 1px solid gray;
+      text-align: left;
+      line-height: 1.6;
+    }
+
+    .info-popup-box h2 {
+      margin-top: 0;
+      font-family: Georgia, serif;
+      font-size: 28px;
+    }
+
+    .info-popup-box h3 {
+      margin-bottom: 5px;
+      font-size: 18px;
+    }
+
+    .info-popup-box ul {
+      margin-top: 5px;
+      padding-left: 20px;
+    }
+
+    .contact-card {
+      background-color: whitesmoke;
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: 1px solid lightgray;
+      margin-bottom: 15px;
+    }
+
+    /* LOG IN FORM POP-UP */
+    .login-popup-box {
+      max-width: 380px;
+      width: 85%;
+      margin: 30px auto;
+      background-color: white;
+      color: black;
+      font-family: "Times New Roman", Times, serif;
+      padding: 22px 25px;
+      border-radius: 12px;
+      border: 1px solid gray;
+      text-align: left;
+    }
+
+    .login-popup-box h2 {
+      margin-top: 0;
+      margin-bottom: 15px;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .login-label {
+      display: block;
+      font-size: 18px;
+      margin-top: 12px;
+      margin-bottom: 2px;
+    }
+
+    .login-input {
+      width: 220px;
+      padding: 4px 6px;
+      border: 1px solid gray;
+      border-radius: 3px;
+      font-size: 13px;
+    }
+
+    .login-options {
+      font-size: 18px;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+
+    .login-textarea {
+      width: 260px;
+      height: 55px;
+      padding: 5px;
+      border: 1px solid gray;
+      border-radius: 3px;
+      font-size: 13px;
+    }
+
+    .login-submit {
+      background-color: dodgerblue;
+      color: white;
+      border: none;
+      border-radius: 15px;
+      padding: 6px 18px;
+      font-size: 13px;
+      font-family: Arial, sans-serif;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    .login-reset {
+      background-color: whitesmoke;
+      color: black;
+      border: 1px solid lightgray;
+      border-radius: 15px;
+      padding: 6px 16px;
+      font-size: 13px;
+      font-family: Arial, sans-serif;
+      cursor: pointer;
+      margin-top: 12px;
+      margin-left: 5px;
+    }
+
+    .close-btn {
+      float: right;
+      background-color: lightgray;
+      color: black;
+      text-decoration: none;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      font-weight: bold;
+      line-height: 1.2;
+    }
+
+    .close-btn:hover {
+      background-color: black;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION BAR -->
+  <div id="home" class="navbar">
+    <a href="#home" class="nav-btn">Home</a>
+    <a href="#about" class="nav-btn">About Us</a>
+    <a href="#contact" class="nav-btn">Contact Us</a>
+  </div>
+
+  <!-- HOME PAGE (ALL 6 SKILL CARDS) -->
+  <div class="home-box">
+    <h1 class="home-title">Skills that need to be shown</h1>
+
+    <a href="#dancing" class="skill-card">
+      <video muted>
+        <source src="dancing-video.mp4" type="video/mp4">
+      </video>
+      <span>Dancing Class</span>
+    </a>
+
+    <a href="#singing" class="skill-card">
+      <video muted>
+        <source src="singing-video.mp4" type="video/mp4">
+      </video>
+      <span>Singing Class</span>
+    </a>
+
+    <a href="#drawing" class="skill-card">
+      <video muted>
+        <source src="drawing-video.mp4" type="video/mp4">
+      </video>
+      <span>Drawing Class</span>
+    </a>
+
+    <a href="#instruments" class="skill-card">
+      <video muted>
+        <source src="instruments-video.mp4" type="video/mp4">
+      </video>
+      <span>Playing Instruments Class</span>
+    </a>
+
+    <a href="#cooking" class="skill-card">
+      <video muted>
+        <source src="cooking-video.mp4" type="video/mp4">
+      </video>
+      <span>Cooking Class</span>
+    </a>
+
+    <a href="#sports" class="skill-card">
+      <video muted>
+        <source src="sports-video.mp4" type="video/mp4">
+      </video>
+      <span>Sports Class</span>
+    </a>
+  </div>
+
+  <!-- ABOUT US POP-UP -->
+  <div id="about" class="popup-overlay">
+    <div class="info-popup-box">
+      <a href="#home" class="close-btn">X</a>
+      <h2>About Us</h2>
+      <p>
+        <b>Skills That Need to Be Shown</b> is a talent and skill showcase created for people who ate not confident to show their skills</b>  Our goal is to inspire learners to step out of their comfort zones and share their hidden talents.
+      </p>
+      <h3>Our Mission</h3>
+      <p>
+        To provide an encouraging and creative space where people can learn new hobbies, practice teamwork, and build self-confidence.
+      </p>
+      <h3>What We Offer</h3>
+      <ul>
+        <li><b>Performing Arts:</b> Dancing Class &amp; Singing Class</li>
+        <li><b>Visual &amp; Musical Arts:</b> Drawing Class &amp; Playing Instruments Class</li>
+        <li><b>Life &amp; Physical Skills:</b> Cooking Class &amp; Sports Class</li>
+      </ul>
+      <p>
+        <b>Schedule:</b> Every Friday, 3:00 PM – 5:00 PM (showing skills club building)
+      </p>
+    </div>
+  </div>
+
+  <!-- CONTACT US POP-UP -->
+  <div id="contact" class="popup-overlay">
+    <div class="info-popup-box">
+      <a href="#home" class="close-btn">X</a>
+      <h2>Contact Us</h2>
+      <p>Have questions about our skill classes? Reach out to us anytime!</p>
+      <div class="contact-card">
+        <b>Email:</b> skillsshowing@gmail.com<br>
+        <b>Phone number:</b> 0912-345-6789<br>
+        <b>Facebook Page:</b> @SkillsThatNeedToBeShown<br>
+        <b>Location:</b> showing skills club building
+      </div>
+      <form action="#thankyou">
+        <label class="login-label">Your Name:</label>
+        <input type="text" class="login-input" placeholder="Enter your full name" required>
+
+        <label class="login-label">Your Email:</label>
+        <input type="email" class="login-input" placeholder="Enter your email" required>
+
+        <label class="login-label">Message:</label>
+        <textarea class="login-textarea" placeholder="Write your question or message here..." required></textarea><br>
+
+        <button type="submit" class="login-submit">Send Message</button>
+        <button type="reset" class="login-reset">Reset</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 1. DANCING CLASS POP-UP -->
+  <div id="dancing" class="popup-overlay">
+    <div class="skill-popup-box">
+      <a href="#home" class="close-btn">X</a>
+      <div class="skill-header">
+        <span class="skill-badge">Dancing Class</span>
+        <a href="#join" class="join-btn">Join now</a>
+      </div>
+      <div class="big-video">
+        <video controls>
+          <source src="dancing-video.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. SINGING CLASS POP-UP -->
+  <div id="singing" class="popup-overlay">
+    <div class="skill-popup-box">
+      <a href="#home" class="close-btn">X</a>
+      <div class="skill-header">
+        <span class="skill-badge">Singing Class</span>
+        <a href="#join" class="join-btn">Join now</a>
+      </div>
+      <div class="big-video">
+        <video controls>
+          <source src="singing-video.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. DRAWING CLASS POP-UP -->
+  <div id="drawing" class="popup-overlay">
+    <div class="skill-popup-box">
+      <a href="#home" class="close-btn">X</a>
+      <div class="skill-header">
+        <span class="skill-badge">Drawing Class</span>
+        <a href="#join" class="join-btn">Join now</a>
+      </div>
+      <div class="big-video">
+        <video controls>
+          <source src="drawing-video.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. PLAYING INSTRUMENTS CLASS POP-UP -->
+  <div id="instruments" class="popup-overlay">
+    <div class="skill-popup-box">
+      <a href="#home" class="close-btn">X</a>
+      <div class="skill-header">
+        <span class="skill-badge">Playing Instruments Class</span>
+        <a href="#join" class="join-btn">Join now</a>
+      </div>
+      <div class="big-video">
+        <video controls>
+          <source src="instruments-video.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. COOKING CLASS POP-UP -->
+  <div id="cooking" class="popup-overlay">
+    <div class="skill-popup-box">
+      <a href="#home" class="close-btn">X</a>
+      <div class="skill-header">
+        <span class="skill-badge">Cooking Class</span>
+        <a href="#join" class="join-btn">Join now</a>
+      </div>
+      <div class="big-video">
+        <video controls>
+          <source src="cooking-video.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. SPORTS CLASS POP-UP -->
+  <div id="sports" class="popup-overlay">
+    <div class="skill-popup-box">
+      <a href="#home" class="close-btn">X</a>
+      <div class="skill-header">
+        <span class="skill-badge">Sports Class</span>
+        <a href="#join" class="join-btn">Join now</a>
+      </div>
+      <div class="big-video">
+        <video controls>
+          <source src="sports-video.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOG IN FORM POP-UP -->
+  <div id="join" class="popup-overlay">
+    <div class="login-popup-box">
+      <a href="#home" class="close-btn">X</a>
+      <h2>Log in</h2>
+      <form action="#thankyou">
+        <label class="login-label">Full Name:</label>
+        <input type="text" class="login-input" placeholder="Enter your full name" required>
+
+        <label class="login-label">Age:</label>
+        <input type="number" class="login-input" placeholder="Enter your age" required>
+
+        <label class="login-label">Email Address:</label>
+        <input type="email" class="login-input" placeholder="Enter your email" required>
+
+        <label class="login-label">Gender:</label>
+        <div class="login-options">
+          <input type="radio" name="gender" value="Male"> Male
+          <input type="radio" name="gender" value="Female"> Female
+        </div>
+
+        <label class="login-label">Skills:</label>
+        <div class="login-options">
+          <input type="radio" name="skill" value="Dancing Class"> Dancing Class<br>
+          <input type="radio" name="skill" value="Singing Class"> Singing Class<br>
+          <input type="radio" name="skill" value="Drawing Class"> Drawing Class<br>
+          <input type="radio" name="skill" value="Playing Instruments Class"> Playing Instruments Class<br>
+          <input type="radio" name="skill" value="Cooking Class"> Cooking Class<br>
+          <input type="radio" name="skill" value="Sports Class"> Sports Class
+        </div>
+
+        <label class="login-label">Why would you like to join?</label>
+        <textarea class="login-textarea" placeholder="Enter your answer"></textarea><br>
+
+        <button type="submit" class="login-submit">Submit</button>
+        <button type="reset" class="login-reset">Reset</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
